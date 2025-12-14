@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HC Spartak Hulín — Oficiální web</title>
+  <style>
+    :root{
+      --bg:#0b1220; --card:#111b2e; --muted:#8aa0c6; --text:#eaf1ff;
+      --accent:#39d98a; --accent2:#4aa3ff; --danger:#ff4d4d;
+      --line:rgba(255,255,255,.08); --shadow:0 12px 30px rgba(0,0,0,.35);
+      --radius:18px; --max:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(1200px 500px at 20% -10%, rgba(74,163,255,.35), transparent 55%),
+                  radial-gradient(900px 450px at 80% 0%, rgba(57,217,138,.25), transparent 50%),
+                  var(--bg);
+      color:var(--text); line-height:1.45;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{width:min(100% - 32px, var(--max)); margin:0 auto}
+
+    /* Topbar */
+    .topbar{
+      border-bottom:1px solid var(--line);
+      background: rgba(11,18,32,.6);
+      backdrop-filter: blur(10px);
+      position: sticky; top:0; z-index:10;
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0; gap:16px}
+    .brand{display:flex; align-items:center; gap:10px; min-width:220px}
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background:linear-gradient(135deg, var(--accent2), var(--accent));
+      box-shadow:var(--shadow); position:relative; overflow:hidden;
+    }
+    .logo::after{content:""; position:absolute; inset:-30%;
+      background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), transparent 45%);
+      transform:rotate(20deg);
+    }
+    .brand h1{margin:0; font-size:15px; letter-spacing:.4px; line-height:1.1}
+    .brand span{display:block; color:var(--muted); font-size:12px; margin-top:2px}
+
+    .menu{display:flex; gap:14px; flex-wrap:wrap; justify-content:center}
+    .menu a{
+      padding:10px 12px; border-radius:12px;
+      color:var(--muted); border:1px solid transparent;
+      transition:.2s ease; font-weight:600; font-size:13px;
+    }
+    .menu a:hover{color:var(--text); border-color:var(--line); background:rgba(255,255,255,.04)}
+
+    .cta{display:flex; align-items:center; gap:10px; justify-content:flex-end; min-width:220px}
+    .pill{font-size:12px; color:var(--muted); padding:8px 10px; border:1px solid var(--line);
+      border-radius:999px; background:rgba(255,255,255,.03); white-space:nowrap}
+    .button{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:10px 12px; border-radius:14px;
+      border:1px solid rgba(57,217,138,.35);
+      background:linear-gradient(135deg, rgba(57,217,138,.25), rgba(74,163,255,.18));
+      color:var(--text); font-weight:800; font-size:13px;
+      box-shadow:0 10px 22px rgba(0,0,0,.22);
+      transition:transform .15s ease, filter .15s ease;
+      white-space:nowrap;
+    }
+    .button:hover{transform:translateY(-1px); filter:brightness(1.08)}
+    .button.secondary{border-color:var(--line); background:rgba(255,255,255,.04)}
+    .button.secondary:hover{filter:brightness(1.05)}
+
+    /* Hamburger (mobile) */
+    .hamburger{
+      display:none;
+      width:44px; height:44px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      cursor:pointer;
+      align-items:center;
+      justify-content:center;
+      gap:5px;
+      flex-direction:column;
+    }
+    .hamburger span{
+      width:18px; height:2px; background: rgba(234,241,255,.9);
+      border-radius:99px;
+      transition: .2s ease;
+    }
+
+    .mobileMenu{
+      display:none;
+      padding: 0 0 14px;
+    }
+    .mobileMenu a{
+      display:block;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      font-weight: 800;
+      margin-top: 10px;
+    }
+
+    /* Hero / Panels */
+    .hero{padding:34px 0 14px}
+    .heroGrid{display:grid; grid-template-columns:1.2fr .8fr; gap:18px; align-items:stretch}
+    .panel{
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .heroMain{padding:26px; position:relative}
+    .heroMain::before{
+      content:""; position:absolute; inset:-1px;
+      background: radial-gradient(500px 220px at 30% 20%, rgba(74,163,255,.25), transparent 60%),
+                  radial-gradient(420px 240px at 75% 40%, rgba(57,217,138,.18), transparent 60%);
+      pointer-events:none;
+    }
+    .heroMain>*{position:relative}
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:8px 10px; border-radius:999px; border:1px solid var(--line);
+      color:var(--muted); font-weight:700; font-size:12px;
+      background:rgba(255,255,255,.03); margin-bottom:14px;
+    }
+    .dot{width:8px; height:8px; border-radius:99px; background:var(--accent);
+      box-shadow:0 0 0 4px rgba(57,217,138,.15)}
+    .heroMain h2{margin:0 0 10px; font-size:clamp(26px, 3vw, 38px); line-height:1.06; letter-spacing:-.6px}
+    .heroMain p{margin:0 0 18px; color:var(--muted); font-weight:600; max-width:60ch}
+    .heroActions{display:flex; flex-wrap:wrap; gap:10px; margin-top:6px}
+    .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:18px}
+    .stat{padding:14px; border-radius:16px; border:1px solid var(--line); background:rgba(255,255,255,.03)}
+    .stat b{display:block; font-size:16px}
+    .stat small{color:var(--muted); font-weight:700}
+
+    .heroSide{display:flex; flex-direction:column}
+    .nextGame{padding:18px 18px 14px}
+    .nextGame h3{margin:0 0 10px; font-size:16px}
+    .match{
+      display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:center;
+      padding:14px; border-radius:16px; border:1px solid var(--line); background:rgba(255,255,255,.03)
+    }
+    .team{display:flex; align-items:center; gap:10px; font-weight:900}
+    .badge{width:36px; height:36px; border-radius:12px; background:rgba(255,255,255,.06);
+      border:1px solid var(--line); display:grid; place-items:center; font-weight:1000}
+    .vs{font-weight:1000; color:var(--muted); letter-spacing:1px}
+    .meta{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; color:var(--muted); font-weight:700; font-size:12px}
+
+    .newsMini{border-top:1px solid var(--line); padding:16px 18px 18px; margin-top:auto}
+    .newsMini h3{margin:0 0 10px; font-size:16px}
+    .newsList{display:flex; flex-direction:column; gap:10px}
+    .newsItem{
+      display:flex; gap:10px; padding:10px;
+      border-radius:14px; border:1px solid transparent;
+      transition:.2s ease; background:rgba(255,255,255,.02);
+    }
+    .newsItem:hover{border-color:var(--line); background:rgba(255,255,255,.04)}
+    .chip{
+      font-size:11px; font-weight:900; padding:6px 8px; border-radius:999px;
+      border:1px solid var(--line); color:var(--muted); white-space:nowrap; height:fit-content;
+    }
+    .newsItem b{display:block; font-size:13px; margin-bottom:2px}
+    .newsItem small{color:var(--muted); font-weight:700}
+
+    section{padding:18px 0}
+    .sectionHead{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:12px}
+    .sectionHead h3{margin:0; font-size:18px}
+    .sectionHead p{margin:0; color:var(--muted); font-weight:600; font-size:13px}
+
+    .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+    .card{
+      padding:16px; border-radius:var(--radius); border:1px solid var(--line);
+      background:rgba(255,255,255,.03); box-shadow:0 10px 22px rgba(0,0,0,.18);
+    }
+    .card h4{margin:0 0 6px}
+    .card p{margin:0; color:var(--muted); font-weight:600}
+
+    /* Roster + filter */
+    .filterBar{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      margin: 10px 0 12px;
+    }
+    .input{
+      flex: 1 1 240px;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      font-weight: 800;
+      outline: none;
+    }
+    .select{
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      font-weight: 900;
+      outline: none;
+    }
+
+    .roster{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+    .player{
+      padding:14px; border-radius:18px; border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      transition:transform .15s ease, background .15s ease;
+    }
+    .player:hover{transform:translateY(-2px); background:rgba(255,255,255,.05)}
+    .playerTop{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px}
+    .number{font-size:22px; font-weight:1000; letter-spacing:.5px}
+    .pos{font-size:11px; font-weight:1000; padding:6px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted)}
+    .player b{display:block; font-size:14px}
+    .player small{color:var(--muted); font-weight:700}
+
+    /* Table */
+    .tableWrap{overflow:auto; border-radius:var(--radius); border:1px solid var(--line);
+      background:rgba(255,255,255,.02); box-shadow:0 10px 22px rgba(0,0,0,.18)}
+    table{width:100%; border-collapse:collapse; min-width:720px}
+    th, td{padding:12px 14px; border-bottom:1px solid var(--line); text-align:left; font-weight:700}
+    th{color:var(--muted); font-size:12px; letter-spacing:.4px; text-transform:uppercase; background:rgba(255,255,255,.03)}
+    .result.win{color:var(--accent); font-weight:1000}
+    .result.loss{color:var(--danger); font-weight:1000}
+
+    /* Footer + back to top */
+    footer{padding:26px 0 40px; border-top:1px solid var(--line); color:var(--muted)}
+    .footerGrid{display:grid; grid-template-columns:1.2fr .8fr; gap:16px; align-items:start}
+    .footerGrid b{color:var(--text)}
+    .links{display:flex; gap:12px; flex-wrap:wrap; justify-content:flex-end}
+    .links a{padding:8px 10px; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.02);
+      font-weight:800; font-size:12px; color:var(--muted)}
+    .links a:hover{color:var(--text)}
+
+    .toTop{
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      display:none;
+      z-index: 50;
+    }
+
+    /* Responsive */
+    @media (max-width: 950px){
+      .heroGrid{grid-template-columns:1fr}
+      .cta{display:none}
+      .roster{grid-template-columns:repeat(2,1fr)}
+      .grid3{grid-template-columns:1fr}
+      .footerGrid{grid-template-columns:1fr}
+      .links{justify-content:flex-start}
+      .hamburger{display:flex}
+      .menu{display:none}
+      .mobileMenu.show{display:block}
+    }
+    @media (max-width: 520px){
+      .stats{grid-template-columns:1fr}
+      .roster{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#home">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>HC Spartak Hulín</h1>
+            <span>Hokejový klub • sezóna 2025/26</span>
+          </div>
+        </a>
+
+        <nav class="menu" aria-label="Hlavní menu">
+          <a href="#novinky">Novinky</a>
+          <a href="#tym">Tým</a>
+          <a href="#zapasy">Zápasy</a>
+          <a href="#vstupenky">Vstupenky</a>
+          <a href="#kontakt">Kontakt</a>
+        </nav>
+
+        <button class="hamburger" id="hamburger" aria-label="Otevřít menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+
+        <div class="cta">
+          <div class="pill">Domácí led: Kroměříž</div>
+          <a class="button" href="#vstupenky">Koupit vstupenky →</a>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <nav class="mobileMenu" id="mobileMenu" aria-label="Mobilní menu">
+        <a href="#novinky">Novinky</a>
+        <a href="#tym">Tým</a>
+        <a href="#zapasy">Zápasy</a>
+        <a href="#vstupenky">Vstupenky</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="hero">
+    <div class="container">
+      <div class="heroGrid">
+        <div class="panel heroMain">
+          <div class="kicker"><span class="dot"></span> Oficiální web klubu</div>
+          <h2>Rychlost. Síla. Tlak do brány. <br/>Vítej ve Spartaku 🏒</h2>
+          <p>
+            Novinky z kabiny, soupisky, rozpis zápasů,  a vstupenky na domácí utkání.
+          </p>
+
+          <div class="heroActions">
+            <a class="button" href="#tym">Zobrazit tým</a>
+            <a class="button secondary" href="#novinky">Číst novinky</a>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><b>12</b><small>výher v řadě (domácí)</small></div>
+            <div class="stat"><b>+28</b><small>skóre v prosinci</small></div>
+            <div class="stat"><b>3</b><small>čistá konta brankářů</small></div>
+          </div>
+        </div>
+
+        <aside class="panel heroSide">
+          <div class="nextGame">
+            <h3>Nejbližší zápas</h3>
+            <div class="match">
+              <div class="team"><div class="badge">NW</div>Wolves</div>
+              <div class="vs">VS</div>
+              <div class="team" style="justify-content:flex-end;">Bears<div class="badge">BR</div></div>
+            </div>
+            <div class="meta">
+              <span>📅 20. 12. 2025</span><span>🕖 18:00</span><span>📍 Zimní stadion</span>
+            </div>
+          </div>
+
+          <div id="novinky" class="newsMini">
+            <h3>Novinky</h3>
+            <div class="newsList" id="newsList">
+              <!-- JS sem vloží novinky -->
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section>
+        <div class="sectionHead">
+          <div>
+            <h3>Co tu najdeš</h3>
+            <p>Lehký layout, který se dá rozšířit o další funkce.</p>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div class="card">
+            <h4>🏒 Tým & statistiky</h4>
+            <p>Soupiska, pozice, čísla, profil hráče.</p>
+          </div>
+          <div class="card">
+            <h4>📅 Rozpis zápasů</h4>
+            <p>Přehled utkání s výsledky.</p>
+          </div>
+          <div class="card">
+            <h4>🎟️ Vstupenky</h4>
+            <p>Sekce na prodej/odkazy na prodejní systém.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tym">
+        <div class="sectionHead">
+          <div>
+            <h3>Soupiska A-týmu</h3>
+            <p>Filtruj podle jména nebo pozice (G/D/F).</p>
+          </div>
+        </div>
+
+        <div class="filterBar">
+          <input class="input" id="searchPlayer" placeholder="Hledej hráče (jméno, číslo)..." />
+          <select class="select" id="posFilter">
+            <option value="ALL">Vše</option>
+            <option value="G">G (brankář)</option>
+            <option value="D">D (obránce)</option>
+            <option value="F">F (útočník)</option>
+          </select>
+          <button class="button secondary" id="resetFilter">Reset</button>
+        </div>
+
+        <div class="roster" id="roster">
+          <!-- JS sem vloží hráče -->
+        </div>
+      </section>
+
+      <section id="zapasy">
+        <div class="sectionHead">
+          <div>
+            <h3>Rozpis zápasů</h3>
+            <p>Tabulka je scrollovatelná na mobilu.</p>
+          </div>
+        </div>
+
+        <div class="tableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Datum</th><th>Soupeř</th><th>Místo</th><th>Čas</th><th>Výsledek</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>14. 12. 2025</td><td>Rangers (venku)</td><td>Aréna Rangers</td><td>17:30</td><td class="result win">4:2</td></tr>
+              <tr><td>20. 12. 2025</td><td>Bears (doma)</td><td>Zimní stadion</td><td>18:00</td><td class="result">—</td></tr>
+              <tr><td>28. 12. 2025</td><td>Falcons (doma)</td><td>Zimní stadion</td><td>18:00</td><td class="result">—</td></tr>
+              <tr><td>04. 01. 2026</td><td>Tigers (venku)</td><td>Aréna Tigers</td><td>17:00</td><td class="result">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="vstupenky">
+        <div class="sectionHead">
+          <div>
+            <h3>Vstupenky</h3>
+            <p>Ukázkové tlačítka — můžeš napojit na reálný prodej.</p>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div class="card">
+            <h4>Jednotlivé utkání</h4>
+            <p>Rychlý nákup na nejbližší zápas.</p>
+            <div style="margin-top:12px;">
+              <a class="button" href="#" onclick="alert('Sem dej odkaz na prodej lístků 🙂')">Koupit lístek →</a>
+            </div>
+          </div>
+          <div class="card">
+            <h4>Permanentka</h4>
+            <p>Nejvýhodnější volba pro fanoušky.</p>
+            <div style="margin-top:12px;">
+              <a class="button secondary" href="#" onclick="alert('Tady může být ceník permanentek.')">Zjistit ceny</a>
+            </div>
+          </div>
+          <div class="card">
+            <h4>VIP / Skybox</h4>
+            <p>Firemní sezení, catering, servis.</p>
+            <div style="margin-top:12px;">
+              <a class="button secondary" href="#kontakt">Kontaktovat</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="kontakt">
+        <div class="sectionHead">
+          <div>
+            <h3>Kontakt</h3>
+            <p>Sem můžeš dát i kontaktní formulář (další krok).</p>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div class="card">
+            <h4>Klub</h4>
+            <p>HC Spartak Hulín<br/>Zimní stadion, Kroměříž<br/><span style="color:var(--muted); font-weight:700;">info@spartakhulín.cz</span></p>
+          </div>
+          <div class="card">
+            <h4>Marketing</h4>
+            <p>Spolupráce & partneři<br/><span style="color:var(--muted); font-weight:700;">marketing@spartakhulín.cz</span></p>
+          </div>
+          <div class="card">
+            <h4>Sociální sítě</h4>
+            <p>Instagram • Facebook • YouTube<br/><span style="color:var(--muted); font-weight:700;">@spartakhulín</span></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footerGrid">
+        <div>
+          <b>HC Spartak Hulín</b><br/>
+          <span>© 2025 — Buďte u toho s námi</span>
+        </div>
+        <div class="links">
+          <a href="#home">Nahoru</a>
+          <a href="#tym">Tým</a>
+          <a href="#zapasy">Zápasy</a>
+          <a href="#vstupenky">Vstupenky</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toTop" id="toTop">
+    <button class="button" type="button">Nahoru ↑</button>
+  </div>
+
+  <script>
+    // 1) Mobilní menu (hamburger)
+    const hamburger = document.getElementById("hamburger");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    hamburger.addEventListener("click", () => {
+      const isOpen = mobileMenu.classList.toggle("show");
+      hamburger.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    // Zavřít mobilní menu po kliknutí na odkaz
+    mobileMenu.addEventListener("click", (e) => {
+      if (e.target.tagName === "A") {
+        mobileMenu.classList.remove("show");
+        hamburger.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    // 2) Dynamické novinky (data v JS)
+    const news = [
+      { tag: "TÝM", title: "Návrat obránce do sestavy", meta: "Trénink • 2 min čtení" },
+      { tag: "MATCH", title: "Wolves porazili Rangers 4:2", meta: "Report • 5 min čt
